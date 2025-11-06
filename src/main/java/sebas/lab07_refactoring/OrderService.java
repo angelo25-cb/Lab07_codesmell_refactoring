@@ -11,7 +11,14 @@ package sebas.lab07_refactoring;
 public class OrderService {
 
     public void processOrder(Order order) {
-        // Validar orden
+        validateOrder(order);
+        double total = calculateTotal(order);
+        saveOrder(order, total);
+        sendConfirmation(order, total);
+    }
+
+    // 1. Validación
+    private void validateOrder(Order order) {
         if (order == null) {
             throw new IllegalArgumentException("Order cannot be null");
         }
@@ -21,8 +28,10 @@ public class OrderService {
         if (order.getCustomer() == null) {
             throw new IllegalArgumentException("Order must have a customer");
         }
+    }
 
-        // Calcular total
+    // 2. Cálculo del total
+    private double calculateTotal(Order order) {
         double subtotal = 0;
         for (OrderItem item : order.getItems()) {
             subtotal += item.getPrice() * item.getQuantity();
@@ -30,13 +39,18 @@ public class OrderService {
         double tax = subtotal * 0.18;
         double total = subtotal + tax;
         order.setTotal(total);
+        return total;
+    }
 
-        // Guardar orden
+    // 3. Guardar en base de datos
+    private void saveOrder(Order order, double total) {
         System.out.println("Saving order to database...");
         System.out.println("Order ID: " + order.getId());
         System.out.println("Total: " + total);
+    }
 
-        // Enviar confirmación
+    // 4. Enviar confirmación
+    private void sendConfirmation(Order order, double total) {
         System.out.println("Sending confirmation message to: "
                 + order.getCustomer().getFormattedPhone());
         System.out.println("Dear " + order.getCustomer().getName());

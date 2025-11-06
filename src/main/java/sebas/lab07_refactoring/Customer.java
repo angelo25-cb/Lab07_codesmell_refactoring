@@ -11,35 +11,30 @@ package sebas.lab07_refactoring;
 public class Customer {
 
     private String name;
-    private String phone;  // Almacenado como String simple
+    private PhoneNumber phone;  // CAMBIO: ahora es PhoneNumber, no String
 
     public Customer(String name, String phone) {
         this.name = name;
-        this.phone = phone;
+        this.phone = new PhoneNumber(phone);  // Validación automática
     }
     
     public String getName() {
         return name;
     }
 
-    public String getPhone() {
+    public PhoneNumber getPhone() {
         return phone;
     }
 
     public void setPhone(String phone) {
-        this.phone = phone;
+        this.phone = new PhoneNumber(phone);  // Validación al cambiar
     }
 
     public boolean hasValidPhone() {
-        return phone != null && phone.matches("\\d{9}");
+        return phone != null && phone.isValid();
     }
 
     public String getFormattedPhone() {
-        if (phone == null || phone.length() != 9) {
-            return phone;
-        }
-        return phone.substring(0, 3) + "-"
-                + phone.substring(3, 6) + "-"
-                + phone.substring(6);
+        return phone != null ? phone.getFormatted() : null;
     }
 }

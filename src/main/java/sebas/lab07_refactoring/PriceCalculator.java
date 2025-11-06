@@ -9,30 +9,42 @@ package sebas.lab07_refactoring;
  * @author jacks
  */
 public class PriceCalculator {
-
     private double basePrice;
     private int quantity;
-
+    
     public PriceCalculator(double basePrice, int quantity) {
         this.basePrice = basePrice;
         this.quantity = quantity;
     }
-
+    
     public double calculateTotal() {
-        double price = this.basePrice * this.quantity;
-        double discount;
+        return applyTax(subtractDiscount(getSubtotal()));
+    }
 
-        if (price > 1000) {
-            discount = price * 0.15;
-        } else if (price > 500) {
-            discount = price * 0.10;
+    // Reemplaza la variable temporal "price"
+    private double getSubtotal() {
+        return basePrice * quantity;
+    }
+
+    // Reemplaza la variable temporal "discount"
+    private double getDiscount() {
+        double subtotal = getSubtotal();
+        if (subtotal > 1000) {
+            return subtotal * 0.15;
+        } else if (subtotal > 500) {
+            return subtotal * 0.10;
         } else {
-            discount = price * 0.05;
+            return subtotal * 0.05;
         }
+    }
 
-        double subtotal = price - discount;
-        double tax = subtotal * 0.18;
+    // Reemplaza la variable temporal "subtotal"
+    private double subtractDiscount(double amount) {
+        return amount - getDiscount();
+    }
 
-        return subtotal + tax;
+    // Reemplaza la variable temporal "tax"
+    private double applyTax(double amount) {
+        return amount * 1.18;  // subtotal - descuento + 18% IGV
     }
 }

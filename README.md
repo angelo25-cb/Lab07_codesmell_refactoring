@@ -37,7 +37,11 @@ public class ReportGenerator {
 - D) Large Class
 - E) Data Clumps
 
+Respuesta: C) Long Parameter List
+Justificación:
+El método tiene 14 parámetros, lo que lo hace difícil de usar, entender y mantener.
 ---
+
 
 ### Pregunta 1.2
 
@@ -71,6 +75,9 @@ public class OrderProcessor {
 - D) Shotgun Surgery
 - E) Lazy Class
 
+Respuesta: B) Switch Statements
+Justificación:
+Usa múltiples if-else basados en un código numérico, lo cual es un switch disfrazado.
 ---
 
 ### Pregunta 1.3
@@ -117,6 +124,9 @@ public class Invoice {
 - D) Duplicate Code
 - E) Middle Man
 
+Respuesta: A) Large Class (God Class)
+Justificación:
+La clase maneja cliente, producto, factura, pago y envío, lo cual da un total de 5 responsabilidades,por ello, se da la violación de SRP.
 ---
 
 ### Pregunta 1.4
@@ -150,7 +160,9 @@ public class Employee {
 - C) Duplicate Code
 - D) Primitive Obsession
 - E) Feature Envy
-
+Respuesta: B) Data Clumps
+Justificación:
+Los parámetros name, address, phone se repiten en todos los métodos, por ello, deberían agruparse en un objeto.
 ---
 
 ### Pregunta 1.5
@@ -184,7 +196,9 @@ public class Customer {
 - C) Data Class
 - D) Lazy Class
 - E) Speculative Generality
-
+Respuesta: B) Primitive Obsession
+Justificación:
+Usa int para representar status, type, level con valores mágicos (0,1,2), en lugar de enums u objetos.
 ---
 
 ## PARTE 2: APLICACIÓN DE TÉCNICAS DE REFACTORIZACIÓN
