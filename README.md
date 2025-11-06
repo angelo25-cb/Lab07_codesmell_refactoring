@@ -38,6 +38,7 @@ public class ReportGenerator {
 - E) Data Clumps
 
 Respuesta: C) Long Parameter List
+
 Justificación:
 El método tiene 14 parámetros, lo que lo hace difícil de usar, entender y mantener.
 ---
@@ -76,6 +77,7 @@ public class OrderProcessor {
 - E) Lazy Class
 
 Respuesta: B) Switch Statements
+
 Justificación:
 Usa múltiples if-else basados en un código numérico, lo cual es un switch disfrazado.
 ---
@@ -125,6 +127,7 @@ public class Invoice {
 - E) Middle Man
 
 Respuesta: A) Large Class (God Class)
+
 Justificación:
 La clase maneja cliente, producto, factura, pago y envío, lo cual da un total de 5 responsabilidades,por ello, se da la violación de SRP.
 ---
@@ -161,6 +164,7 @@ public class Employee {
 - D) Primitive Obsession
 - E) Feature Envy
 Respuesta: B) Data Clumps
+
 Justificación:
 Los parámetros name, address, phone se repiten en todos los métodos, por ello, deberían agruparse en un objeto.
 ---
@@ -197,6 +201,7 @@ public class Customer {
 - D) Lazy Class
 - E) Speculative Generality
 Respuesta: B) Primitive Obsession
+
 Justificación:
 Usa int para representar status, type, level con valores mágicos (0,1,2), en lugar de enums u objetos.
 ---
